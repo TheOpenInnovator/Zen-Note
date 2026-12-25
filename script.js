@@ -533,7 +533,9 @@ function displayCategories() {
     [...categories].sort().forEach(category => {
         const categoryTag = document.createElement('button');
         categoryTag.className = 'category-tag';
+        categoryTag.type = 'button';
         categoryTag.textContent = category;
+        categoryTag.setAttribute('aria-label', `Open ${category} category`);
         categoryTag.onclick = () => openCategoryPage(category);
         categoriesList.appendChild(categoryTag);
     });

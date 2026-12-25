@@ -715,48 +715,66 @@ button[type="submit"]:hover {
 
 .categories-section {
     margin-top: 40px;
-    padding: 20px;
-    background-color: rgba(255, 255, 255, 0.05);
-    border-radius: 10px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 24px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(31, 38, 135, 0.12);
+    backdrop-filter: blur(12px);
 }
 
 .categories-section h2 {
-    font-size: 24px;
+    font-size: 22px;
+    letter-spacing: 0.02em;
     color: var(--text-color-light);
-    margin-bottom: 20px;
+    margin: 0 0 18px;
     text-align: center;
 }
 
 .categories-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
 }
 
 .category-tag {
-    padding: 8px 16px;
-    background-color: var(--button-bg-light);
+    min-height: 44px;
+    padding: 10px 16px;
+    background: rgba(144, 244, 236, 0.82);
     color: var(--text-color-light);
-    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 12px;
     font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
     cursor: pointer;
     transition: all 0.3s ease;
-    border: none;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-    margin: 5px;
+    box-shadow: 0 6px 14px rgba(31, 38, 135, 0.12);
+    margin: 0;
 }
 
 .category-tag:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
-    background-color: var(--button-hover-light);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(31, 38, 135, 0.18);
+    background: var(--button-hover-light);
+    color: #ffffff;
+}
+
+.category-tag:focus-visible {
+    outline: 3px solid rgba(0, 95, 127, 0.45);
+    outline-offset: 3px;
+}
+
+.dark-mode .categories-section {
+    background: rgba(8, 4, 31, 0.28);
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.24);
 }
 
 .dark-mode .category-tag {
-    background-color: var(--button-bg-dark);
+    background: rgba(66, 81, 94, 0.92);
     color: var(--text-color-dark);
+    border-color: rgba(255, 255, 255, 0.12);
 }
 
 .dark-mode .category-tag:hover {
@@ -932,6 +950,22 @@ button[type="submit"]:active {
         width: 100%;
         margin-right: 0;
         margin-bottom: 10px;
+    }
+
+    .categories-section {
+        padding: 18px 14px;
+        margin-top: 24px;
+    }
+
+    .categories-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .category-tag {
+        min-height: 48px;
+        padding: 8px 10px;
+        font-size: 13px;
     }
 }
 
